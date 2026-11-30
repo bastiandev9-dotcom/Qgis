@@ -5,19 +5,23 @@ document.addEventListener('alpine:init', () => {
     shown: false,
   }));
 
-  Alpine.data('stats', () => [
-    { value: '254.758', label: 'Unit Industri', note: 'Total Jawa Tengah, 2025' },
-    { value: '3.703.980', label: 'Tenaga Kerja Industri', note: 'Orang, 2025' },
-    { value: '33,39%', label: 'Kontribusi PDRB', note: 'Industri pengolahan, 2025' },
-    { value: '35', label: 'Kabupaten/Kota', note: 'Terpetakan lengkap' },
-  ]);
+  Alpine.data('stats', () => ({
+    items: [
+      { value: '254.758', label: 'Unit Industri', note: 'Total Jawa Tengah, 2025' },
+      { value: '3.703.980', label: 'Tenaga Kerja Industri', note: 'Orang, 2025' },
+      { value: '33,39%', label: 'Kontribusi PDRB', note: 'Industri pengolahan, 2025' },
+      { value: '35', label: 'Kabupaten/Kota', note: 'Terpetakan lengkap' },
+    ],
+  }));
 
-  Alpine.data('analysis', () => [
-    { value: '−0,025', label: 'Korelasi Pearson', note: 'p = 0,89 · tidak signifikan' },
-    { value: '0,50–120,01', label: 'Rasio Pekerja per Unit', note: 'median 15,38 · provinsi 14,54' },
-    { value: '37,2%', label: 'Pekerja di Koridor Utama', note: 'Semarang–Kudus–Jepara · 10,2% unit industri' },
-    { value: '20,2%', label: 'Pekerja di Solo Raya', note: 'dari total pekerja provinsi' },
-  ]);
+  Alpine.data('analysis', () => ({
+    items: [
+      { value: '−0,025', label: 'Korelasi Pearson', note: 'p = 0,89 · tidak signifikan' },
+      { value: '0,50–120,01', label: 'Rasio Pekerja per Unit', note: 'median 15,38 · provinsi 14,54' },
+      { value: '37,2%', label: 'Pekerja di Koridor Utama', note: 'Semarang–Kudus–Jepara · 10,2% unit industri', tone: 'emerald' },
+      { value: '20,2%', label: 'Pekerja di Solo Raya', note: 'dari total pekerja provinsi', tone: 'emerald' },
+    ],
+  }));
 
   Alpine.data('latarBelakang', () => ({
     points: [
@@ -67,33 +71,33 @@ document.addEventListener('alpine:init', () => {
       title: 'Sebaran Jumlah Industri',
       total: '254.758 unit',
       top: [
-        { name: 'Purworejo', value: '38.691' },
-        { name: 'Wonosobo', value: '20.738' },
-        { name: 'Magelang', value: '20.403' },
+        { name: 'Purworejo', value: '38.691', pct: 100 },
+        { name: 'Wonosobo', value: '20.738', pct: 53.6 },
+        { name: 'Magelang', value: '20.403', pct: 52.7 },
       ],
       bottom: [
-        { name: 'Brebes', value: '1.083' },
-        { name: 'Kota Surakarta', value: '1.487' },
-        { name: 'Klaten', value: '1.588' },
+        { name: 'Brebes', value: '1.083', pct: 2.8 },
+        { name: 'Kota Surakarta', value: '1.487', pct: 3.8 },
+        { name: 'Klaten', value: '1.588', pct: 4.1 },
       ],
     },
     tenagaKerja: {
       title: 'Sebaran Tenaga Kerja Industri',
       total: '3.703.980 orang',
       top: [
-        { name: 'Kab. Semarang', value: '383.983' },
-        { name: 'Kudus', value: '373.541' },
-        { name: 'Kota Semarang', value: '331.255' },
+        { name: 'Kab. Semarang', value: '383.983', pct: 100 },
+        { name: 'Kudus', value: '373.541', pct: 97.3 },
+        { name: 'Kota Semarang', value: '331.255', pct: 86.3 },
       ],
       bottom: [
-        { name: 'Kebumen', value: '1.808' },
-        { name: 'Blora', value: '6.365' },
-        { name: 'Kota Magelang', value: '11.034' },
+        { name: 'Kebumen', value: '1.808', pct: 0.5 },
+        { name: 'Blora', value: '6.365', pct: 1.7 },
+        { name: 'Kota Magelang', value: '11.034', pct: 2.9 },
       ],
     },
     anomaly: {
-      a: { name: 'Purworejo', unit: '38.691', pekerja: '49.903' },
-      b: { name: 'Kudus', unit: '5.256', pekerja: '373.541' },
+      a: { name: 'Purworejo', unit: '38.691', pekerja: '49.903', ratio: '1,3' },
+      b: { name: 'Kudus', unit: '5.256', pekerja: '373.541', ratio: '71,1' },
     },
   }));
 
