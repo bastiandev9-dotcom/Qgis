@@ -274,6 +274,27 @@
             </div>
           </div>
 
+          <div class="reveal mt-10" x-data="reveal" x-intersect.once="shown = true" :class="{ 'reveal-visible': shown }">
+            <div class="grid gap-6 md:grid-cols-2">
+              <figure class="border border-hairline bg-white transition-all duration-300 hover:border-ink/15 hover:shadow-[0_12px_32px_rgba(28,25,23,0.06)]">
+                <button type="button" @click="$dispatch('open-lightbox', { src: 'docs/figures/Gambar3_Rasio_Tenaga_Kerja.png', alt: 'Grafik rasio tenaga kerja per unit industri menurut kabupaten/kota di Jawa Tengah, 2025' })" class="block w-full cursor-zoom-in" aria-label="Perbesar grafik rasio tenaga kerja per unit industri">
+                  <img src="docs/figures/Gambar3_Rasio_Tenaga_Kerja.png" alt="Grafik batang rasio tenaga kerja per unit industri menurut kabupaten/kota, 2025; Kabupaten Brebes tertinggi 120,01 dan Kabupaten Kebumen terendah 0,50" class="block h-auto w-full" loading="lazy">
+                </button>
+                <figcaption class="border-t border-hairline px-5 py-4 text-xs leading-relaxed text-stone-500">
+                  <span class="font-display italic text-stone-400">Gambar 3.</span> Rasio tenaga kerja per unit industri menurut kabupaten/kota, 2025. Garis putus-putus menunjukkan rata-rata provinsi (14,54 pekerja/unit).
+                </figcaption>
+              </figure>
+              <figure class="border border-hairline bg-white transition-all duration-300 hover:border-ink/15 hover:shadow-[0_12px_32px_rgba(28,25,23,0.06)]">
+                <button type="button" @click="$dispatch('open-lightbox', { src: 'docs/figures/Gambar4_Scatter_Korelasi.png', alt: 'Diagram pencar hubungan jumlah industri dan tenaga kerja menurut kabupaten/kota di Jawa Tengah, 2025' })" class="block w-full cursor-zoom-in" aria-label="Perbesar diagram pencar korelasi">
+                  <img src="docs/figures/Gambar4_Scatter_Korelasi.png" alt="Diagram pencar jumlah industri dan tenaga kerja per kabupaten/kota; korelasi Pearson minus 0,025 dan tidak signifikan, Purworejo serta Kudus menjadi pencilan" class="block h-auto w-full" loading="lazy">
+                </button>
+                <figcaption class="border-t border-hairline px-5 py-4 text-xs leading-relaxed text-stone-500">
+                  <span class="font-display italic text-stone-400">Gambar 4.</span> Hubungan jumlah industri dan jumlah tenaga kerja. Korelasi sangat lemah (r = −0,025; p = 0,89) — banyaknya industri tidak diikuti banyaknya pekerja.
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+
           <div class="reveal mt-6 flex flex-col gap-4 border border-brand/20 bg-brand/5 p-7 sm:flex-row sm:items-center" x-data="reveal" x-intersect.once="shown = true" :class="{ 'reveal-visible': shown }">
             <span class="shrink-0 font-display text-sm italic text-brand">Pola ruang</span>
             <p class="leading-relaxed text-stone-700">Tenaga kerja industri menumpuk di <strong class="font-semibold text-ink">koridor Semarang–Kudus–Jepara</strong> (37,2 persen pekerja, meski hanya 10,2 persen unit industri) dan <strong class="font-semibold text-ink">Solo Raya</strong> (20,2 persen); wilayah barat serta tengah-selatan relatif tertinggal.</p>
@@ -357,6 +378,25 @@
       </div>
     </div>
   </footer>
+
+  <div x-data="{ open: false, src: '', alt: '' }"
+       @open-lightbox.window="src = $event.detail.src; alt = $event.detail.alt; open = true"
+       x-show="open" x-cloak x-transition.opacity.duration.200ms
+       x-effect="document.body.style.overflow = open ? 'hidden' : ''"
+       @click="open = false"
+       @keydown.escape.window="open = false"
+       class="fixed inset-0 z-[100] flex items-center justify-center bg-ink/85 p-4 backdrop-blur-sm md:p-8"
+       role="dialog" aria-modal="true" aria-label="Pratinjau grafik">
+    <figure class="w-full max-w-6xl" @click.stop>
+      <img :src="src" :alt="alt" class="mx-auto block max-h-[82vh] w-auto bg-white shadow-2xl">
+      <figcaption class="mt-4 text-center text-xs leading-relaxed text-paper/70" x-text="alt"></figcaption>
+    </figure>
+    <button @click="open = false" class="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full border border-white/25 text-paper transition-colors hover:bg-white/10 md:right-6 md:top-6" aria-label="Tutup pratinjau">
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+        <path stroke-linecap="round" d="M6 6l12 12M18 6L6 18" />
+      </svg>
+    </button>
+  </div>
 
 </body>
 </html>
