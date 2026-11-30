@@ -8,13 +8,20 @@ document.addEventListener('alpine:init', () => {
   Alpine.data('stats', () => [
     { value: '254.758', label: 'Unit Industri', note: 'Total Jawa Tengah, 2025' },
     { value: '3.703.980', label: 'Tenaga Kerja Industri', note: 'Orang, 2025' },
-    { value: '33,84%', label: 'Kontribusi PDRB', note: 'Industri pengolahan, 2025' },
+    { value: '33,39%', label: 'Kontribusi PDRB', note: 'Industri pengolahan, 2025' },
     { value: '35', label: 'Kabupaten/Kota', note: 'Terpetakan lengkap' },
+  ]);
+
+  Alpine.data('analysis', () => [
+    { value: '−0,025', label: 'Korelasi Pearson', note: 'p = 0,89 · tidak signifikan' },
+    { value: '0,50–120,01', label: 'Rasio Pekerja per Unit', note: 'median 15,38 · provinsi 14,54' },
+    { value: '37,2%', label: 'Pekerja di Koridor Utama', note: 'Semarang–Kudus–Jepara · 10,2% unit industri' },
+    { value: '20,2%', label: 'Pekerja di Solo Raya', note: 'dari total pekerja provinsi' },
   ]);
 
   Alpine.data('latarBelakang', () => ({
     points: [
-      'Jawa Tengah menjadi salah satu basis industri manufaktur di Indonesia; sektor ini menyumbang 33,84 persen PDRB pada 2025.',
+      'Jawa Tengah menjadi salah satu basis industri manufaktur di Indonesia; sektor ini menyumbang 33,39 persen PDRB pada 2025.',
       'Data industri dan tenaga kerja BPS tersaji dalam tabel 35 kabupaten/kota, sehingga pola antarwilayah sulit dibaca sekilas.',
       'Jumlah industri tidak selalu sejalan dengan tenaga kerja: Purworejo 38.691 unit dengan 49.903 pekerja, Kudus 5.256 unit dengan 373.541 pekerja. SIG dibutuhkan untuk memetakan pola ini.',
     ],
@@ -92,9 +99,10 @@ document.addEventListener('alpine:init', () => {
 
   Alpine.data('kesimpulan', () => ({
     points: [
-      'Tenaga kerja industri terkonsentrasi di koridor Semarang, Kudus, dan Jepara. Wilayah barat dan tengah-selatan relatif tertinggal.',
-      'Industri banyak belum tentu pekerja banyak: Purworejo 38.691 unit dengan 49.903 pekerja, Kudus 5.256 unit dengan 373.541 pekerja.',
-      'Koridor Semarang, Kudus, dan Jepara adalah pusat penyerapan tenaga kerja industri.',
+      'Sebaran industri dan tenaga kerja tidak merata: industri tertinggi di Purworejo (38.691 unit) dan terendah di Brebes (1.083 unit); tenaga kerja tertinggi di Kab. Semarang (383.983 orang) dan terendah di Kebumen (1.808 orang).',
+      'Tenaga kerja terkonsentrasi di koridor Semarang–Kudus–Jepara (37,2 persen pekerja provinsi) dan kawasan Solo Raya (20,2 persen); wilayah barat dan tengah-selatan relatif tertinggal.',
+      'Jumlah industri tidak sejalan dengan jumlah tenaga kerja (r = −0,025; p = 0,89): Purworejo memiliki banyak industri tetapi sedikit pekerja, sedangkan Kudus sebaliknya.',
+      'Pemetaan berbasis SIG dan publikasi peta interaktif web efektif mengomunikasikan ketidaksesuaian pola yang tidak tampak pada tabel.',
     ],
   }));
 });

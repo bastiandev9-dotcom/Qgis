@@ -197,7 +197,7 @@
           <h2 class="mt-5 max-w-2xl font-display text-3xl font-light tracking-tight md:text-4xl">Wilayah yang menonjol</h2>
         </div>
         <p class="reveal max-w-3xl leading-relaxed text-stone-600" x-data="reveal" x-intersect.once="shown = true" :class="{ 'reveal-visible': shown }">
-          Dua peta sebaran menunjukkan pola yang berbeda: jumlah industri tertinggi tidak otomatis diikuti jumlah tenaga kerja tertinggi.
+          Dua peta sebaran menunjukkan pola yang berbeda: jumlah industri tertinggi tidak otomatis diikuti jumlah tenaga kerja tertinggi. Uji korelasi menegaskan tidak ada hubungan linear yang berarti antara keduanya (r = −0,025; p = 0,89).
         </p>
         <div x-data="distribution" class="mt-12">
           <div class="grid gap-6 md:grid-cols-2">
@@ -241,9 +241,21 @@
             </template>
           </div>
 
+          <div class="reveal mt-6" x-data="reveal" x-intersect.once="shown = true" :class="{ 'reveal-visible': shown }">
+            <div x-data="analysis" class="grid grid-cols-2 gap-px border border-hairline bg-hairline md:grid-cols-4">
+              <template x-for="s in analysis" :key="s.label">
+                <div class="bg-paper p-6">
+                  <p class="font-display text-2xl tracking-tight md:text-3xl" x-text="s.value"></p>
+                  <p class="mt-2 text-xs font-medium uppercase tracking-wider text-stone-500" x-text="s.label"></p>
+                  <p class="mt-1 text-xs text-stone-400" x-text="s.note"></p>
+                </div>
+              </template>
+            </div>
+          </div>
+
           <div class="reveal mt-6 flex flex-col gap-4 border border-brand/20 bg-brand/5 p-7 sm:flex-row sm:items-center" x-data="reveal" x-intersect.once="shown = true" :class="{ 'reveal-visible': shown }">
             <span class="shrink-0 font-display text-sm italic text-brand">Pola ruang</span>
-            <p class="leading-relaxed text-stone-700">Tenaga kerja industri menumpuk di <strong class="font-semibold text-ink">koridor Semarang–Kudus–Jepara</strong> dan <strong class="font-semibold text-ink">Solo Raya</strong>; wilayah barat serta tengah-selatan relatif tertinggal.</p>
+            <p class="leading-relaxed text-stone-700">Tenaga kerja industri menumpuk di <strong class="font-semibold text-ink">koridor Semarang–Kudus–Jepara</strong> (37,2 persen pekerja, meski hanya 10,2 persen unit industri) dan <strong class="font-semibold text-ink">Solo Raya</strong> (20,2 persen); wilayah barat serta tengah-selatan relatif tertinggal.</p>
           </div>
 
           <div class="reveal mt-6 border border-hairline bg-white p-7 md:p-9" x-data="reveal" x-intersect.once="shown = true" :class="{ 'reveal-visible': shown }">
@@ -267,7 +279,7 @@
                 <p class="mt-1 text-xs uppercase tracking-wider text-stone-400">pekerja</p>
               </div>
             </div>
-            <p class="mt-8 border-t border-hairline pt-5 text-sm leading-relaxed text-stone-500">Industri banyak belum tentu diikuti pekerja banyak — struktur industri tiap wilayah berbeda.</p>
+            <p class="mt-8 border-t border-hairline pt-5 text-sm leading-relaxed text-stone-500">Industri banyak belum tentu diikuti pekerja banyak — struktur industri tiap wilayah berbeda. Secara statistik, hubungan keduanya sangat lemah (r = −0,025; p = 0,89) dan tetap tidak signifikan setelah Purworejo dikeluarkan dari analisis.</p>
           </div>
         </div>
       </div>
@@ -303,6 +315,8 @@
         <div>
           <p class="text-xs font-medium uppercase tracking-wider text-stone-500">Sumber Data</p>
           <a href="https://jateng.bps.go.id/id/statistics-table/2/MjY5NSMy/jumlah-industri-dan-tenaga-kerja-menurut-kabupaten--kota-di-provinsi-jawa-tengah.html" target="_blank" rel="noopener" class="mt-3 block text-sm text-stone-300 underline decoration-stone-600 underline-offset-4 transition-colors hover:text-gold">BPS Provinsi Jawa Tengah — Tabel Statistik 2025</a>
+          <a href="https://jateng.bps.go.id/id/publication/2026/10/09/a4a13c953be9bebb0f11b7e4/profil-industri-mikro-kecil-provinsi-jawa-tengah-2025.html" target="_blank" rel="noopener" class="mt-3 block text-sm text-stone-300 underline decoration-stone-600 underline-offset-4 transition-colors hover:text-gold">BPS — Profil Industri Mikro Kecil Jawa Tengah 2025</a>
+          <a href="docs/Jurnal_SIG_Jateng_2025.docx" class="mt-3 block text-sm text-stone-300 underline decoration-stone-600 underline-offset-4 transition-colors hover:text-gold">Artikel Ilmiah (Word) — unduh .docx</a>
         </div>
       </div>
       <div class="mt-12 flex flex-col gap-2 border-t border-white/10 pt-6 text-xs text-stone-500 md:flex-row md:items-center md:justify-between">

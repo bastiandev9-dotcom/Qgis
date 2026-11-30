@@ -1,0 +1,667 @@
+{
+  "n": 35,
+  "total_industri": 254758,
+  "total_tk": 3703980,
+  "industri": {
+    "min": 1083,
+    "min_name": "Kab. Brebes",
+    "max": 38691,
+    "max_name": "Kab. Purworejo",
+    "mean": 7278.8,
+    "median": 5256
+  },
+  "tk": {
+    "min": 1808,
+    "min_name": "Kab. Kebumen",
+    "max": 383983,
+    "max_name": "Kab. Semarang",
+    "mean": 105828,
+    "median": 74635
+  },
+  "ratio": {
+    "prov": 14.539209759850525,
+    "median": 15.380843324801294,
+    "min": 0.504605079542283,
+    "min_name": "Kab. Kebumen",
+    "max": 120.0129270544783,
+    "max_name": "Kab. Brebes",
+    "purworejo": 1.289783153704996,
+    "kudus": 71.06944444444444,
+    "rows": [
+      {
+        "name": "Kab. Kebumen",
+        "kode": "3305",
+        "industri": 3583,
+        "tk": 1808,
+        "ratio": 0.504605079542283
+      },
+      {
+        "name": "Kab. Wonosobo",
+        "kode": "3307",
+        "industri": 20738,
+        "tk": 25238,
+        "ratio": 1.2169929597839715
+      },
+      {
+        "name": "Kab. Purworejo",
+        "kode": "3306",
+        "industri": 38691,
+        "tk": 49903,
+        "ratio": 1.289783153704996
+      },
+      {
+        "name": "Kota Magelang",
+        "kode": "3371",
+        "industri": 4767,
+        "tk": 11034,
+        "ratio": 2.314663310258024
+      },
+      {
+        "name": "Kab. Sragen",
+        "kode": "3314",
+        "industri": 13822,
+        "tk": 36113,
+        "ratio": 2.6127188540008683
+      },
+      {
+        "name": "Kab. Blora",
+        "kode": "3316",
+        "industri": 2299,
+        "tk": 6365,
+        "ratio": 2.768595041322314
+      },
+      {
+        "name": "Kab. Magelang",
+        "kode": "3308",
+        "industri": 20403,
+        "tk": 59469,
+        "ratio": 2.9147184237612116
+      },
+      {
+        "name": "Kota Pekalongan",
+        "kode": "3375",
+        "industri": 10517,
+        "tk": 31572,
+        "ratio": 3.001996767138918
+      },
+      {
+        "name": "Kab. Cilacap",
+        "kode": "3301",
+        "industri": 6345,
+        "tk": 30675,
+        "ratio": 4.83451536643026
+      },
+      {
+        "name": "Kota Tegal",
+        "kode": "3376",
+        "industri": 2219,
+        "tk": 13945,
+        "ratio": 6.284362325371789
+      },
+      {
+        "name": "Kab. Wonogiri",
+        "kode": "3312",
+        "industri": 6006,
+        "tk": 51655,
+        "ratio": 8.6005661005661
+      },
+      {
+        "name": "Kab. Demak",
+        "kode": "3321",
+        "industri": 13643,
+        "tk": 151825,
+        "ratio": 11.12841750348164
+      },
+      {
+        "name": "Kab. Banjarnegara",
+        "kode": "3304",
+        "industri": 2666,
+        "tk": 31790,
+        "ratio": 11.924231057764441
+      },
+      {
+        "name": "Kab. Banyumas",
+        "kode": "3302",
+        "industri": 12341,
+        "tk": 148545,
+        "ratio": 12.036706911919618
+      },
+      {
+        "name": "Kab. Kendal",
+        "kode": "3324",
+        "industri": 7729,
+        "tk": 101705,
+        "ratio": 13.158882132229266
+      },
+      {
+        "name": "Kab. Rembang",
+        "kode": "3317",
+        "industri": 3630,
+        "tk": 48910,
+        "ratio": 13.473829201101928
+      },
+      {
+        "name": "Kab. Temanggung",
+        "kode": "3323",
+        "industri": 3254,
+        "tk": 46419,
+        "ratio": 14.26521204671174
+      },
+      {
+        "name": "Kab. Pati",
+        "kode": "3318",
+        "industri": 7423,
+        "tk": 114172,
+        "ratio": 15.380843324801294
+      },
+      {
+        "name": "Kab. Sukoharjo",
+        "kode": "3311",
+        "industri": 11631,
+        "tk": 192435,
+        "ratio": 16.54500902759866
+      },
+      {
+        "name": "Kota Surakarta",
+        "kode": "3372",
+        "industri": 1487,
+        "tk": 27216,
+        "ratio": 18.30262273032952
+      },
+      {
+        "name": "Kab. Batang",
+        "kode": "3325",
+        "industri": 3299,
+        "tk": 61236,
+        "ratio": 18.561988481357986
+      },
+      {
+        "name": "Kab. Grobogan",
+        "kode": "3315",
+        "industri": 3574,
+        "tk": 75672,
+        "ratio": 21.172915500839395
+      },
+      {
+        "name": "Kab. Karanganyar",
+        "kode": "3313",
+        "industri": 7692,
+        "tk": 164101,
+        "ratio": 21.333983359334372
+      },
+      {
+        "name": "Kab. Boyolali",
+        "kode": "3309",
+        "industri": 6466,
+        "tk": 168509,
+        "ratio": 26.060779461800184
+      },
+      {
+        "name": "Kab. Tegal",
+        "kode": "3328",
+        "industri": 3445,
+        "tk": 95665,
+        "ratio": 27.76923076923077
+      },
+      {
+        "name": "Kota Salatiga",
+        "kode": "3373",
+        "industri": 2164,
+        "tk": 68473,
+        "ratio": 31.641866913123845
+      },
+      {
+        "name": "Kab. Jepara",
+        "kode": "3320",
+        "industri": 7813,
+        "tk": 290504,
+        "ratio": 37.182132343530014
+      },
+      {
+        "name": "Kab. Purbalingga",
+        "kode": "3303",
+        "industri": 2717,
+        "tk": 112660,
+        "ratio": 41.46485093853515
+      },
+      {
+        "name": "Kab. Pemalang",
+        "kode": "3327",
+        "industri": 1760,
+        "tk": 74635,
+        "ratio": 42.40625
+      },
+      {
+        "name": "Kota Semarang",
+        "kode": "3374",
+        "industri": 7347,
+        "tk": 331255,
+        "ratio": 45.08711038519124
+      },
+      {
+        "name": "Kab. Pekalongan",
+        "kode": "3326",
+        "industri": 1836,
+        "tk": 85642,
+        "ratio": 46.645969498910674
+      },
+      {
+        "name": "Kab. Klaten",
+        "kode": "3310",
+        "industri": 1588,
+        "tk": 107336,
+        "ratio": 67.59193954659949
+      },
+      {
+        "name": "Kab. Semarang",
+        "kode": "3322",
+        "industri": 5524,
+        "tk": 383983,
+        "ratio": 69.51176683562636
+      },
+      {
+        "name": "Kab. Kudus",
+        "kode": "3319",
+        "industri": 5256,
+        "tk": 373541,
+        "ratio": 71.06944444444444
+      },
+      {
+        "name": "Kab. Brebes",
+        "kode": "3329",
+        "industri": 1083,
+        "tk": 129974,
+        "ratio": 120.0129270544783
+      }
+    ]
+  },
+  "pearson": {
+    "r": -0.024627097714829457,
+    "p": 0.8883236446741293
+  },
+  "spearman": {
+    "rho": 0.17955182072829132,
+    "p": 0.3020333393472168
+  },
+  "pearson_no_purworejo": {
+    "r": 0.06917846246527562,
+    "p": 0.6974576933403095
+  },
+  "spearman_no_purworejo": {
+    "rho": 0.21955691367456073,
+    "p": 0.21216638488149597
+  },
+  "top5_tk_share": 0.4243322048175206,
+  "corridor": {
+    "names": [
+      "Kab. Semarang",
+      "Kota Semarang",
+      "Kab. Kudus",
+      "Kab. Jepara"
+    ],
+    "tk": 1379283,
+    "industri": 25940,
+    "share_tk": 0.37237863055416065,
+    "share_industri": 0.10182212138578572
+  },
+  "soloraya": {
+    "names": [
+      "Kota Surakarta",
+      "Kab. Sukoharjo",
+      "Kab. Karanganyar",
+      "Kab. Wonogiri",
+      "Kab. Sragen",
+      "Kab. Boyolali",
+      "Kab. Klaten"
+    ],
+    "tk": 747365,
+    "industri": 48692,
+    "share_tk": 0.20177349769707179,
+    "share_industri": 0.1911304061108974
+  },
+  "classes_industri": {
+    "breaks": [
+      1083.0,
+      3347.666667,
+      7397.666667,
+      38691.0
+    ],
+    "low": [
+      "Kab. Purbalingga",
+      "Kab. Banjarnegara",
+      "Kab. Klaten",
+      "Kab. Blora",
+      "Kab. Temanggung",
+      "Kab. Batang",
+      "Kab. Pekalongan",
+      "Kab. Pemalang",
+      "Kab. Brebes",
+      "Kota Surakarta",
+      "Kota Salatiga",
+      "Kota Tegal"
+    ],
+    "mid": [
+      "Kab. Cilacap",
+      "Kab. Kebumen",
+      "Kab. Boyolali",
+      "Kab. Wonogiri",
+      "Kab. Grobogan",
+      "Kab. Rembang",
+      "Kab. Kudus",
+      "Kab. Semarang",
+      "Kab. Tegal",
+      "Kota Magelang",
+      "Kota Semarang"
+    ],
+    "high": [
+      "Kab. Banyumas",
+      "Kab. Purworejo",
+      "Kab. Wonosobo",
+      "Kab. Magelang",
+      "Kab. Sukoharjo",
+      "Kab. Karanganyar",
+      "Kab. Sragen",
+      "Kab. Pati",
+      "Kab. Jepara",
+      "Kab. Demak",
+      "Kab. Kendal",
+      "Kota Pekalongan"
+    ]
+  },
+  "classes_tk": {
+    "breaks": [
+      1808.0,
+      49241.0,
+      110885.333333,
+      383983.0
+    ],
+    "low": [
+      "Kab. Cilacap",
+      "Kab. Banjarnegara",
+      "Kab. Kebumen",
+      "Kab. Wonosobo",
+      "Kab. Sragen",
+      "Kab. Blora",
+      "Kab. Rembang",
+      "Kab. Temanggung",
+      "Kota Magelang",
+      "Kota Surakarta",
+      "Kota Pekalongan",
+      "Kota Tegal"
+    ],
+    "mid": [
+      "Kab. Purworejo",
+      "Kab. Magelang",
+      "Kab. Klaten",
+      "Kab. Wonogiri",
+      "Kab. Grobogan",
+      "Kab. Kendal",
+      "Kab. Batang",
+      "Kab. Pekalongan",
+      "Kab. Pemalang",
+      "Kab. Tegal",
+      "Kota Salatiga"
+    ],
+    "high": [
+      "Kab. Banyumas",
+      "Kab. Purbalingga",
+      "Kab. Boyolali",
+      "Kab. Sukoharjo",
+      "Kab. Karanganyar",
+      "Kab. Pati",
+      "Kab. Kudus",
+      "Kab. Jepara",
+      "Kab. Demak",
+      "Kab. Semarang",
+      "Kab. Brebes",
+      "Kota Semarang"
+    ]
+  },
+  "rows": [
+    {
+      "kode": "3301",
+      "name": "Kab. Cilacap",
+      "industri": 6345,
+      "tk": 30675,
+      "ratio": 4.83451536643026
+    },
+    {
+      "kode": "3302",
+      "name": "Kab. Banyumas",
+      "industri": 12341,
+      "tk": 148545,
+      "ratio": 12.036706911919618
+    },
+    {
+      "kode": "3303",
+      "name": "Kab. Purbalingga",
+      "industri": 2717,
+      "tk": 112660,
+      "ratio": 41.46485093853515
+    },
+    {
+      "kode": "3304",
+      "name": "Kab. Banjarnegara",
+      "industri": 2666,
+      "tk": 31790,
+      "ratio": 11.924231057764441
+    },
+    {
+      "kode": "3305",
+      "name": "Kab. Kebumen",
+      "industri": 3583,
+      "tk": 1808,
+      "ratio": 0.504605079542283
+    },
+    {
+      "kode": "3306",
+      "name": "Kab. Purworejo",
+      "industri": 38691,
+      "tk": 49903,
+      "ratio": 1.289783153704996
+    },
+    {
+      "kode": "3307",
+      "name": "Kab. Wonosobo",
+      "industri": 20738,
+      "tk": 25238,
+      "ratio": 1.2169929597839715
+    },
+    {
+      "kode": "3308",
+      "name": "Kab. Magelang",
+      "industri": 20403,
+      "tk": 59469,
+      "ratio": 2.9147184237612116
+    },
+    {
+      "kode": "3309",
+      "name": "Kab. Boyolali",
+      "industri": 6466,
+      "tk": 168509,
+      "ratio": 26.060779461800184
+    },
+    {
+      "kode": "3310",
+      "name": "Kab. Klaten",
+      "industri": 1588,
+      "tk": 107336,
+      "ratio": 67.59193954659949
+    },
+    {
+      "kode": "3311",
+      "name": "Kab. Sukoharjo",
+      "industri": 11631,
+      "tk": 192435,
+      "ratio": 16.54500902759866
+    },
+    {
+      "kode": "3312",
+      "name": "Kab. Wonogiri",
+      "industri": 6006,
+      "tk": 51655,
+      "ratio": 8.6005661005661
+    },
+    {
+      "kode": "3313",
+      "name": "Kab. Karanganyar",
+      "industri": 7692,
+      "tk": 164101,
+      "ratio": 21.333983359334372
+    },
+    {
+      "kode": "3314",
+      "name": "Kab. Sragen",
+      "industri": 13822,
+      "tk": 36113,
+      "ratio": 2.6127188540008683
+    },
+    {
+      "kode": "3315",
+      "name": "Kab. Grobogan",
+      "industri": 3574,
+      "tk": 75672,
+      "ratio": 21.172915500839395
+    },
+    {
+      "kode": "3316",
+      "name": "Kab. Blora",
+      "industri": 2299,
+      "tk": 6365,
+      "ratio": 2.768595041322314
+    },
+    {
+      "kode": "3317",
+      "name": "Kab. Rembang",
+      "industri": 3630,
+      "tk": 48910,
+      "ratio": 13.473829201101928
+    },
+    {
+      "kode": "3318",
+      "name": "Kab. Pati",
+      "industri": 7423,
+      "tk": 114172,
+      "ratio": 15.380843324801294
+    },
+    {
+      "kode": "3319",
+      "name": "Kab. Kudus",
+      "industri": 5256,
+      "tk": 373541,
+      "ratio": 71.06944444444444
+    },
+    {
+      "kode": "3320",
+      "name": "Kab. Jepara",
+      "industri": 7813,
+      "tk": 290504,
+      "ratio": 37.182132343530014
+    },
+    {
+      "kode": "3321",
+      "name": "Kab. Demak",
+      "industri": 13643,
+      "tk": 151825,
+      "ratio": 11.12841750348164
+    },
+    {
+      "kode": "3322",
+      "name": "Kab. Semarang",
+      "industri": 5524,
+      "tk": 383983,
+      "ratio": 69.51176683562636
+    },
+    {
+      "kode": "3323",
+      "name": "Kab. Temanggung",
+      "industri": 3254,
+      "tk": 46419,
+      "ratio": 14.26521204671174
+    },
+    {
+      "kode": "3324",
+      "name": "Kab. Kendal",
+      "industri": 7729,
+      "tk": 101705,
+      "ratio": 13.158882132229266
+    },
+    {
+      "kode": "3325",
+      "name": "Kab. Batang",
+      "industri": 3299,
+      "tk": 61236,
+      "ratio": 18.561988481357986
+    },
+    {
+      "kode": "3326",
+      "name": "Kab. Pekalongan",
+      "industri": 1836,
+      "tk": 85642,
+      "ratio": 46.645969498910674
+    },
+    {
+      "kode": "3327",
+      "name": "Kab. Pemalang",
+      "industri": 1760,
+      "tk": 74635,
+      "ratio": 42.40625
+    },
+    {
+      "kode": "3328",
+      "name": "Kab. Tegal",
+      "industri": 3445,
+      "tk": 95665,
+      "ratio": 27.76923076923077
+    },
+    {
+      "kode": "3329",
+      "name": "Kab. Brebes",
+      "industri": 1083,
+      "tk": 129974,
+      "ratio": 120.0129270544783
+    },
+    {
+      "kode": "3371",
+      "name": "Kota Magelang",
+      "industri": 4767,
+      "tk": 11034,
+      "ratio": 2.314663310258024
+    },
+    {
+      "kode": "3372",
+      "name": "Kota Surakarta",
+      "industri": 1487,
+      "tk": 27216,
+      "ratio": 18.30262273032952
+    },
+    {
+      "kode": "3373",
+      "name": "Kota Salatiga",
+      "industri": 2164,
+      "tk": 68473,
+      "ratio": 31.641866913123845
+    },
+    {
+      "kode": "3374",
+      "name": "Kota Semarang",
+      "industri": 7347,
+      "tk": 331255,
+      "ratio": 45.08711038519124
+    },
+    {
+      "kode": "3375",
+      "name": "Kota Pekalongan",
+      "industri": 10517,
+      "tk": 31572,
+      "ratio": 3.001996767138918
+    },
+    {
+      "kode": "3376",
+      "name": "Kota Tegal",
+      "industri": 2219,
+      "tk": 13945,
+      "ratio": 6.284362325371789
+    }
+  ]
+}
