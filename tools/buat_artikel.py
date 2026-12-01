@@ -1,4 +1,5 @@
 import json
+import os
 from pathlib import Path
 
 from docx import Document
@@ -251,8 +252,9 @@ ABSTRAK = (
     "spasial berbasis Sistem Informasi Geografis. Data jumlah industri dan tenaga kerja dari "
     "BPS Provinsi Jawa Tengah dipadankan dengan batas administrasi kabupaten/kota, "
     "diklasifikasikan ke dalam tiga kelas, dan divisualisasikan sebagai peta koroplet "
-    "menggunakan QGIS; analisis dilengkapi penghitungan rasio tenaga kerja per unit industri "
-    "serta korelasi Pearson dan Spearman. Hasil menunjukkan total 254.758 unit industri dan "
+     "menggunakan QGIS; analisis dilengkapi penghitungan rasio tenaga kerja per unit industri "
+     "serta korelasi Pearson dan Spearman. Hasil pemetaan juga disajikan sebagai peta "
+     "interaktif berbasis web. Hasil menunjukkan total 254.758 unit industri dan "
     "3.703.980 tenaga kerja. Tenaga kerja terkonsentrasi di koridor Semarang–Kudus–Jepara "
     "yang menampung 37,2 persen pekerja, sedangkan jumlah industri tertinggi berada di "
     "Purworejo. Korelasi keduanya sangat lemah (r = −0,025; p = 0,89), sehingga banyaknya "
@@ -296,17 +298,20 @@ para("Penelitian terdahulu telah memanfaatkan SIG untuk kajian industri, tetapi 
      "unggulan di Jawa Tengah untuk membangun basis data dan portal informasi, namun fokusnya "
      "pada komoditas pangan dan bukan pada perbandingan jumlah industri dengan tenaga kerja. "
      "Mulyani dkk. [4] dan Kurniawati dan Pujiarini [5] memetakan Industri Kecil dan Menengah "
-     "(IKM) di Kabupaten Garut dan Kabupaten Bantul untuk menyajikan lokasi usaha. Faqi dkk. "
-     "[6] memetakan sebaran industri dan penyerapan tenaga kerja di Kota Malang menggunakan "
-     "WebGIS, tetapi cakupannya lima kecamatan dalam satu kota. Pada skala yang lebih luas, "
-     "Arifin [7] menganalisis konsentrasi spasial penyerapan tenaga kerja industri manufaktur "
-     "di Pulau Jawa dengan pendekatan ekonometri, Arif dan Purnomo [8] mengidentifikasi "
-     "klaster industri di Kota Surakarta dengan Exploratory Spatial Data Analysis, dan "
-     "Harahap [9] mengukur konsentrasi spasial tenaga kerja manufaktur antarpulau. Dari "
-     "penelusuran tersebut belum ditemukan kajian yang membandingkan jumlah industri dan "
-     "tenaga kerja pada seluruh kabupaten/kota dalam satu provinsi melalui dua peta koroplet "
-     "berdampingan, dilengkapi rasio dan korelasi, serta disajikan sebagai peta interaktif "
-     "berbasis web, khususnya untuk Provinsi Jawa Tengah.")
+     "(IKM) di Kabupaten Garut dan Kabupaten Bantul, sedangkan Ismayani dkk. [6] memetakan "
+     "industri kecil rumah tangga di Kota Padang; ketiganya berfokus pada penyajian lokasi "
+     "usaha. Faqi dkk. [7] memetakan sebaran industri dan penyerapan tenaga kerja di Kota "
+     "Malang menggunakan WebGIS, tetapi cakupannya lima kecamatan dalam satu kota. Pada skala "
+     "yang lebih luas, Arifin [8] menganalisis konsentrasi spasial penyerapan tenaga kerja "
+     "industri manufaktur di Pulau Jawa dengan pendekatan ekonometri, Izzudin dkk. [9] "
+     "menganalisis aglomerasi spasial tenaga kerja industri manufaktur Jawa Tengah pada "
+     "periode 2005–2015, Arif dan Purnomo [10] mengidentifikasi klaster industri di Kota "
+     "Surakarta dengan Exploratory Spatial Data Analysis, dan Harahap [11] mengukur "
+     "konsentrasi spasial tenaga kerja manufaktur antarpulau. Dari penelusuran tersebut belum "
+     "ditemukan kajian yang membandingkan jumlah industri dan tenaga kerja pada seluruh "
+     "kabupaten/kota dalam satu provinsi melalui dua peta koroplet berdampingan, dilengkapi "
+     "rasio dan korelasi, serta disajikan sebagai peta interaktif berbasis web, khususnya "
+     "untuk Provinsi Jawa Tengah.")
 para("Kebaruan penelitian ini terletak pada empat hal. Pertama, cakupan analisis meliputi "
      "seluruh 35 kabupaten/kota di Provinsi Jawa Tengah. Kedua, penelitian ini membandingkan "
      "dua peta koroplet secara berdampingan, yaitu jumlah industri dan jumlah tenaga kerja, "
@@ -338,19 +343,20 @@ para("Lokasi penelitian adalah Provinsi Jawa Tengah dengan unit analisis 35 wila
      "digunakan adalah data tahun 2025 yang diterbitkan oleh BPS Provinsi Jawa Tengah [2].")
 
 doc.add_heading("2.3 Alat dan Bahan", level=2)
-para("Perangkat lunak utama adalah QGIS untuk memasukkan data atribut, mengklasifikasikan "
-     "nilai, dan membuat peta tematik [10]. Peta interaktif dihasilkan melalui plugin "
-     "qgis2web dan ditanam pada halaman web statis agar dapat diakses publik. Penghitungan "
-     "rasio dan korelasi dilakukan menggunakan pustaka statistik Python (SciPy). Bahan "
-     "penelitian berupa data nonspasial dari tabel BPS Provinsi Jawa Tengah tahun 2025 [2] "
-     "dan data spasial berupa layer batas kabupaten/kota dari LapakGIS.com edisi Juli 2026 "
-     "[11].")
+para("Perangkat lunak utama adalah QGIS Desktop 3.44.14 untuk memasukkan data atribut, "
+     "mengklasifikasikan nilai, dan membuat peta tematik [12]. Peta interaktif dihasilkan "
+     "melalui plugin qgis2web dan ditanam pada halaman web statis agar dapat diakses publik. "
+     "Penghitungan rasio dan korelasi dilakukan menggunakan Python 3.12 dengan pustaka SciPy "
+     "1.18.1, sedangkan gambar peta untuk artikel dirender ulang pada resolusi 300 dpi "
+     "menggunakan pustaka matplotlib. Bahan penelitian berupa data nonspasial dari tabel BPS "
+     "Provinsi Jawa Tengah tahun 2025 [2] dan data spasial berupa layer batas kabupaten/kota "
+     "dari LapakGIS.com edisi Juli 2026 [13].")
 
 doc.add_heading("2.4 Tahapan Penelitian", level=2)
 para("Penelitian dilakukan dalam enam tahap. Pertama, pengumpulan data. Tabel jumlah "
      "industri dan tenaga kerja per kabupaten/kota diambil dari publikasi BPS Provinsi Jawa "
      "Tengah tahun 2025 [2], sedangkan batas administrasi diambil dalam bentuk layer poligon "
-     "[11]. Kedua, pengolahan data. Nama wilayah pada tabel diseragamkan dengan nama pada "
+     "[13]. Kedua, pengolahan data. Nama wilayah pada tabel diseragamkan dengan nama pada "
      "layer, lalu jumlah industri dan tenaga kerja diisikan ke tabel atribut. Penjumlahan "
      "seluruh wilayah dicocokkan dengan baris total provinsi pada tabel BPS untuk memastikan "
      "tidak ada kesalahan input; hasilnya 254.758 unit industri dan 3.703.980 tenaga kerja. "
@@ -358,11 +364,12 @@ para("Penelitian dilakukan dalam enam tahap. Pertama, pengumpulan data. Tabel ju
      "digabungkan sehingga setiap poligon memiliki nilai jumlah industri dan tenaga kerja. "
      "Keempat, klasifikasi dan pembuatan peta. Nilai dikelompokkan menjadi tiga kelas "
      "menggunakan simbologi graduated dengan gradasi warna dari terang ke gelap. Dua peta "
-     "dibuat, yaitu peta jumlah industri (kelas 1.083–3.347,67; 3.347,67–7.397,67; dan "
-     "7.397,67–38.691 unit) dan peta jumlah tenaga kerja (kelas 1.808–49.241; "
-     "49.241–110.885,33; dan 110.885,33–383.983 orang), masing-masing dengan label nama "
-     "wilayah dan legenda. Kelima, analisis. Kedua peta dibandingkan untuk melihat wilayah "
-     "yang polanya sama dan berbeda. Hasil visual diperkuat dengan penghitungan rasio tenaga "
+     "dibuat, yaitu peta jumlah industri (kelas 1.083–3.347; 3.348–7.397; dan 7.398–38.691 "
+     "unit) dan peta jumlah tenaga kerja (kelas 1.808–49.241; 49.242–110.885; dan "
+     "110.886–383.983 orang), masing-masing dengan label nama wilayah dan legenda. Batas "
+     "kelas berasal dari hasil klasifikasi 3.347,67; 7.397,67; dan 110.885,33 yang dibulatkan. "
+     "Kelima, analisis. Kedua peta dibandingkan untuk melihat wilayah yang polanya sama dan "
+     "berbeda. Hasil visual diperkuat dengan penghitungan rasio tenaga "
      "kerja per unit industri serta koefisien korelasi Pearson dan Spearman. Sebagai uji "
      "sensitivitas, korelasi juga dihitung tanpa Kabupaten Purworejo yang merupakan pencilan "
      "pada variabel jumlah industri. Keenam, publikasi web. Peta diekspor melalui qgis2web "
@@ -381,7 +388,7 @@ para("Analisis dilakukan pada tingkat kabupaten/kota sehingga tidak menggambarka
 # ---------------------------------------------------------------- data
 doc.add_heading("3. DATA SPASIAL DAN NON SPASIAL", level=1)
 para("Data spasial berupa batas administrasi 35 kabupaten/kota Provinsi Jawa Tengah dalam "
-     "bentuk layer poligon yang digunakan sebagai dasar peta [11]. Setiap poligon dikenali "
+     "bentuk layer poligon yang digunakan sebagai dasar peta [13]. Setiap poligon dikenali "
      "melalui nama dan kode wilayah yang sejalan dengan kode wilayah BPS. Data nonspasial "
      "bersumber dari tabel BPS Provinsi Jawa Tengah tahun 2025 yang memuat jumlah industri dan "
      "jumlah tenaga kerja industri menurut kabupaten/kota [2]. Data yang dipetakan merupakan "
@@ -398,7 +405,7 @@ make_table(
     ["Variabel", "Bentuk Data", "Sumber"],
     [
         ["Batas kabupaten/kota Jawa Tengah (35 wilayah)", "Spasial (poligon)",
-         "LapakGIS.com, layer BATAS_KABKOTA_AR edisi Juli 2026 [11]"],
+         "LapakGIS.com, layer BATAS_KABKOTA_AR edisi Juli 2026 [13]"],
         ["Jumlah industri tahun 2025", "Nonspasial (unit per wilayah)",
          "BPS Provinsi Jawa Tengah [2]"],
         ["Jumlah tenaga kerja industri tahun 2025", "Nonspasial (orang per wilayah)",
@@ -484,7 +491,7 @@ para("Hasil penghitungan korelasi (Tabel 4) menunjukkan hubungan yang sangat lem
      f"untuk seluruh 35 wilayah maupun setelah Kabupaten Purworejo dikeluarkan (Pearson "
      f"{dec(PR2['r'], 3)}; Spearman {dec(SR2['rho'], 3)}). Dengan demikian, pada tingkat "
      "kabupaten/kota tidak ditemukan pola yang konsisten antara banyaknya unit industri dan "
-     "banyaknya tenaga kerja yang terserap. Hasil ini sejalan dengan temuan Faqi dkk. [6] di "
+     "banyaknya tenaga kerja yang terserap. Hasil ini sejalan dengan temuan Faqi dkk. [7] di "
      "Kota Malang yang menunjukkan bahwa kecamatan dengan jumlah unit usaha terbanyak tidak "
      "selalu menjadi wilayah dengan penyerapan tenaga kerja tertinggi.")
 
@@ -510,27 +517,29 @@ low_ind = A["classes_industri"]["low"]
 low_tk = A["classes_tk"]["low"]
 
 para("Gambar 1 memperlihatkan sebaran jumlah industri. Kelas tertinggi (warna merah, "
-     "7.397,67–38.691 unit) ditempati oleh " + high_ind + ". Sebaliknya, kelas terendah "
-     "(warna biru muda, 1.083–3.347,67 unit) ditempati oleh 12 wilayah, antara lain "
+     "7.398–38.691 unit) ditempati oleh " + high_ind + ". Sebaliknya, kelas terendah "
+     "(warna biru muda, 1.083–3.347 unit) ditempati oleh 12 wilayah, antara lain "
      f"{low_ind[8]}, {low_ind[7]}, {low_ind[2]}, dan {low_ind[9]}. Persebaran kelas tertinggi "
      "membentuk pola yang menyebar di bagian tengah hingga timur provinsi, bukan hanya di "
      "koridor utara.")
-figure("Gambar1_Peta_Industri.png", 15.5,
+figure("Gambar1_Peta_Industri_300dpi.png", 15.5,
        "Gambar 1. Peta sebaran jumlah industri per kabupaten/kota di Provinsi Jawa Tengah "
        "tahun 2025 (biru muda: kelas rendah; hijau: kelas sedang; merah: kelas tinggi). "
-       "Sumber: data BPS 2025 [2], diolah dengan QGIS.")
+       "Sumber: data BPS 2025 [2] dan batas administrasi LapakGIS [13], diolah.")
 
 para("Gambar 2 memperlihatkan sebaran jumlah tenaga kerja. Kelas tertinggi (warna merah, "
-     "110.885,33–383.983 orang) ditempati oleh " + high_tk + ". Kelas terendah (warna kuning, "
+     "110.886–383.983 orang) ditempati oleh " + high_tk + ". Kelas terendah (warna kuning, "
      "1.808–49.241 orang) ditempati oleh 12 wilayah, antara lain "
      f"{low_tk[2]}, {low_tk[3]}, {low_tk[6]}, dan {low_tk[0]}. Pola tenaga kerja lebih "
-     "terkonsentrasi di koridor utara (Semarang–Kudus–Jepara) dan kawasan Solo Raya yang "
+     "terkonsentrasi di koridor utara (Semarang–Kudus–Jepara) dan kawasan Solo Raya "
+     "(Kota Surakarta, Kabupaten Sukoharjo, Karanganyar, Wonogiri, Sragen, Boyolali, dan "
+     "Klaten) yang "
      f"menyerap {dec(A['soloraya']['share_tk'] * 100, 1)} persen tenaga kerja, sedangkan "
      "wilayah barat dan tengah-selatan relatif tertinggal.")
-figure("Gambar2_Peta_Tenaga_Kerja.png", 15.5,
+figure("Gambar2_Peta_Tenaga_Kerja_300dpi.png", 15.5,
        "Gambar 2. Peta sebaran jumlah tenaga kerja industri per kabupaten/kota di Provinsi "
        "Jawa Tengah tahun 2025 (kuning: kelas rendah; biru: kelas sedang; merah: kelas "
-       "tinggi). Sumber: data BPS 2025 [2], diolah dengan QGIS.")
+       "tinggi). Sumber: data BPS 2025 [2] dan batas administrasi LapakGIS [13], diolah.")
 
 para("Perbandingan kedua peta menunjukkan bahwa wilayah dengan jumlah industri tinggi belum "
      "tentu memiliki tenaga kerja tinggi. Kabupaten Purworejo dan Kabupaten Wonosobo termasuk "
@@ -560,19 +569,22 @@ para("Temuan utama penelitian ini adalah sebaran industri dan tenaga kerja indus
      "Provinsi Jawa Tengah tidak merata dan tidak saling mengikuti. Tenaga kerja "
      "terkonsentrasi di koridor Semarang–Kudus–Jepara dan kawasan Solo Raya, sedangkan jumlah "
      "unit industri lebih menyebar dengan konsentrasi di wilayah tengah dan timur. Pola "
-     "konsentrasi tenaga kerja ini sejalan dengan Arifin [7] yang menemukan bahwa industri "
+     "konsentrasi tenaga kerja ini sejalan dengan Arifin [8] yang menemukan bahwa industri "
      "manufaktur di Pulau Jawa terkonsentrasi pada kabupaten/kota tertentu dan cenderung "
-     "memperbesar kesenjangan antarwilayah, serta Harahap [9] yang menunjukkan konsentrasi "
-     "spasial tenaga kerja manufaktur yang tinggi di Pulau Jawa. Arif dan Purnomo [8] juga "
-     "menunjukkan bahwa klaster industri terbentuk oleh kedekatan lokasi dan aglomerasi, yang "
-     "tampak pada koridor utara Jawa Tengah yang dilalui jalur pantura dan memiliki kawasan "
-     "industri.")
+     "memperbesar kesenjangan antarwilayah, serta Harahap [11] yang menunjukkan konsentrasi "
+     "spasial tenaga kerja manufaktur yang tinggi di Pulau Jawa. Pada konteks Jawa Tengah, "
+     "Izzudin dkk. [9] menemukan konsentrasi tenaga kerja manufaktur pada sebelas "
+     "kabupaten/kota, dan Rif'ah dan Putri [14] mengukur aglomerasi industri pada 35 "
+     "kabupaten/kota Jawa Tengah periode 2021–2023. Arif dan Purnomo [10] juga menunjukkan "
+     "bahwa klaster industri terbentuk oleh kedekatan lokasi dan aglomerasi, yang tampak pada "
+     "koridor utara Jawa Tengah yang dilalui jalur pantura. Pola semacam ini dapat dijelaskan "
+     "oleh mekanisme aglomerasi dan increasing returns sebagaimana dikemukakan Krugman [15].")
 para("Temuan kedua, yaitu tidak adanya hubungan yang konsisten antara jumlah industri dan "
      "tenaga kerja, memperlihatkan bahwa jumlah unit usaha bukan indikator yang memadai untuk "
      "menggambarkan penyerapan tenaga kerja. Perbandingan Purworejo dan Kudus menjadi contoh "
      "paling jelas: Purworejo memiliki lebih dari tujuh kali lipat unit industri dibandingkan "
      "Kudus, tetapi tenaga kerja yang diserap Kudus sekitar tujuh setengah kali lipat tenaga "
-     "kerja Purworejo. Temuan serupa dilaporkan Faqi dkk. [6] di Kota Malang, yang menemukan "
+     "kerja Purworejo. Temuan serupa dilaporkan Faqi dkk. [7] di Kota Malang, yang menemukan "
      "kecamatan dengan unit usaha terbanyak (Kedungkandang) berbeda dari kecamatan dengan "
      "penyerapan tenaga kerja tertinggi (Sukun). Sebaliknya, penelitian yang berfokus pada "
      "pemetaan lokasi usaha seperti Mulyani dkk. [4] dan Kurniawati dan Pujiarini [5] belum "
@@ -584,7 +596,7 @@ para("Oswari dkk. [3] memetakan industri pengolahan pangan unggulan Jawa Tengah 
      "kabupaten/kota, bukan memetakan komoditas unggulan. Dengan demikian, kedua kajian saling "
      "melengkapi: Oswari dkk. [3] menunjukkan apa yang diproduksi dan di mana, sedangkan "
      "penelitian ini menunjukkan di mana aktivitas industri menyerap pekerja. Perbedaan "
-     "pendekatan juga tampak dibandingkan Arifin [7] yang menggunakan regresi dan Harahap [9] "
+     "pendekatan juga tampak dibandingkan Arifin [8] yang menggunakan regresi dan Harahap [11] "
      "yang menggunakan indeks Theil; penelitian ini membatasi diri pada statistik deskriptif "
      "dan korelasi sederhana, sehingga hasilnya merupakan indikasi awal, bukan model penjelas.")
 para("Secara praktis, hasil penelitian ini dapat digunakan sebagai penyaring awal penentuan "
@@ -602,7 +614,7 @@ para("Penelitian ini memiliki beberapa keterbatasan. Pertama, data agregat tingk
      "skala usaha, nilai tambah, dan produktivitas, padahal ketiganya diperlukan untuk menilai "
      "kualitas penyerapan tenaga kerja. Keempat, korelasi yang dihitung bersifat deskriptif "
      "dan tidak menguji hubungan kausal maupun ketergantungan spasial; untuk itu diperlukan "
-     "analisis autokorelasi spasial seperti Moran's I atau Getis-Ord [8]. Kelima, klasifikasi "
+     "analisis autokorelasi spasial seperti Moran's I atau Getis-Ord [10]. Kelima, klasifikasi "
      "tiga kelas menggunakan ambang yang dipilih saat pembuatan peta sehingga batas kelas "
      "dapat berbeda bila metode klasifikasi diubah. Oleh karena itu, temuan penelitian ini "
      "sebaiknya dibaca sebagai indikasi awal untuk perencanaan, bukan sebagai penilaian "
@@ -654,29 +666,47 @@ REFS = [
 
     "[5] D. Kurniawati and E. H. Pujiarini, “Pemetaan Industri Kecil Menengah (IKM) Kabupaten "
     "Bantul Berbasis Sistem Informasi Geografis,” Jurnal Teknologi Informasi, vol. 11, "
-    "no. 33, 2017, doi: 10.35842/jtir.v11i33.108.",
+    "no. 33, 2016, doi: 10.35842/jtir.v11i33.108.",
 
-    "[6] A. H. Faqi, B. A. Herlambang, and A. K. Anam, “Pemetaan Data Sebaran Industri dan "
+    "[6] N. Ismayani, H. Febrianto, D. E. Putri, A. Yanto, and R. Aprina, “Sebaran Lokasi "
+    "Industri Kecil Rumah Tangga yang Ada di Kota Padang Berbasis Sistem Informasi "
+    "Geografis (SIG),” Jurnal Geosains West Science, vol. 4, no. 2, pp. 332–342, 2026, "
+    "doi: 10.58812/jgws.v4i02.3610.",
+
+    "[7] A. H. Faqi, B. A. Herlambang, and A. K. Anam, “Pemetaan Data Sebaran Industri dan "
     "Penyerapan Tenaga Kerja di Kota Malang Tahun 2024 dengan WebGIS,” Jurnal Multidisiplin "
     "Ilmu Akademik, vol. 3, no. 1, 2026, doi: 10.61722/jmia.v3i1.8175.",
 
-    "[7] Z. Arifin, “Analisis Spasial Penyerapan Tenaga Kerja Industri Manufaktur Besar dan "
+    "[8] Z. Arifin, “Analisis Spasial Penyerapan Tenaga Kerja Industri Manufaktur Besar dan "
     "Sedang di Pulau Jawa,” Jurnal Humanity, vol. 7, no. 2, 2014. [Online]. Available: "
     "http://ejournal.umm.ac.id/index.php/humanity/article/view/1978",
 
-    "[8] M. Arif and D. Purnomo, “Measuring Spatial Cluster for Leading Industries in "
+    "[9] M. Izzudin, S. Ritohardoyo, and L. Muta’ali, “The Spatial Agglomeration of the Labor "
+    "Manufacturing Industry in Central Java Province, 2005–2015,” Jurnal Pendidikan "
+    "Geografi, vol. 27, no. 1, pp. 38–50, 2022, doi: 10.17977/um017v27i12022p38-50.",
+
+    "[10] M. Arif and D. Purnomo, “Measuring Spatial Cluster for Leading Industries in "
     "Surakarta with Exploratory Spatial Data Analysis (ESDA),” Jurnal Ekonomi Pembangunan: "
     "Kajian Masalah Ekonomi dan Pembangunan, vol. 18, no. 1, 2017, "
     "doi: 10.23917/jep.v18i1.4178.",
 
-    "[9] E. F. Harahap, “The Spatial Concentration of Manufacturing Industry Workforce: Is "
+    "[11] E. F. Harahap, “The Spatial Concentration of Manufacturing Industry Workforce: Is "
     "There a Change?,” Jurnal Ipteks Terapan, vol. 15, no. 1, pp. 34–47, 2021, "
     "doi: 10.22216/jit.v15i1.32.",
 
-    "[10] QGIS Development Team, “QGIS Geographic Information System.” [Online]. Available: "
-    "https://qgis.org/",
+    "[12] QGIS Development Team, “QGIS Geographic Information System,” versi 3.44.14. "
+    "[Online]. Available: https://qgis.org/. [Diakses: 1 Desember 2026].",
 
-    "[11] LapakGIS.com, “Batas Kabupaten/Kota (BATAS_KABKOTA_AR), edisi Juli 2026,” 2026.",
+    "[13] LapakGIS.com, “Batas Kabupaten/Kota (BATAS_KABKOTA_AR), edisi Juli 2026,” 2026. "
+    "[Online]. Available: https://lapakgis.com/. [Diakses: 1 Desember 2026].",
+
+    "[14] A. L. Rif’ah and R. N. Hidayati Putri, “Analisis Aglomerasi Industri di "
+    "Kabupaten/Kota Jawa Tengah: Identifikasi dan Implikasi Kebijakan,” Independent: "
+    "Journal of Economics, vol. 4, no. 3, pp. 80–87, 2024, "
+    "doi: 10.26740/independent.v4i3.65908.",
+
+    "[15] P. Krugman, “Increasing Returns and Economic Geography,” Journal of Political "
+    "Economy, vol. 99, no. 3, pp. 483–499, 1991, doi: 10.1086/261763.",
 ]
 for ref in REFS:
     p = doc.add_paragraph()
@@ -694,7 +724,7 @@ for ref in REFS:
 
 add_page_number()
 
-out_docx = DOCS / "Jurnal_SIG_Jateng_2025.docx"
+out_docx = Path(os.environ.get("OUT_DOCX", str(DOCS / "Jurnal_SIG_Jateng_2025.docx")))
 doc.save(out_docx)
 
 # ---------------------------------------------------------------- RIS
@@ -745,8 +775,23 @@ TI  - Pemetaan Industri Kecil Menengah (IKM) Kabupaten Bantul Berbasis Sistem In
 JO  - Jurnal Teknologi Informasi
 VL  - 11
 IS  - 33
-PY  - 2017
+PY  - 2016
 DO  - 10.35842/jtir.v11i33.108
+ER  - """,
+    """TY  - JOUR
+AU  - Ismayani, Nina
+AU  - Febrianto, Hary
+AU  - Putri, Desi Eka
+AU  - Yanto, Andri
+AU  - Aprina, Risa
+TI  - Sebaran Lokasi Industri Kecil Rumah Tangga yang Ada di Kota Padang Berbasis Sistem Informasi Geografis (SIG)
+JO  - Jurnal Geosains West Science
+VL  - 4
+IS  - 2
+SP  - 332
+EP  - 342
+PY  - 2026
+DO  - 10.58812/jgws.v4i02.3610
 ER  - """,
     """TY  - JOUR
 AU  - Faqi, Alif Hikmatul
@@ -767,6 +812,19 @@ VL  - 7
 IS  - 2
 PY  - 2014
 UR  - http://ejournal.umm.ac.id/index.php/humanity/article/view/1978
+ER  - """,
+    """TY  - JOUR
+AU  - Izzudin, Muhammad
+AU  - Ritohardoyo, Su
+AU  - Muta'ali, Lutfi
+TI  - The Spatial Agglomeration of the Labor Manufacturing Industry in Central Java Province, 2005-2015
+JO  - Jurnal Pendidikan Geografi
+VL  - 27
+IS  - 1
+SP  - 38
+EP  - 50
+PY  - 2022
+DO  - 10.17977/um017v27i12022p38-50
 ER  - """,
     """TY  - JOUR
 AU  - Arif, Muhammad
@@ -792,12 +850,37 @@ ER  - """,
     """TY  - ELEC
 AU  - QGIS Development Team
 TI  - QGIS Geographic Information System
+PY  - 2026
 UR  - https://qgis.org/
 ER  - """,
     """TY  - ELEC
 AU  - LapakGIS.com
 TI  - Batas Kabupaten/Kota (BATAS_KABKOTA_AR), edisi Juli 2026
 PY  - 2026
+UR  - https://lapakgis.com/
+ER  - """,
+    """TY  - JOUR
+AU  - Rif'ah, Annisa Lailatur
+AU  - Hidayati Putri, Risqy Noor
+TI  - Analisis Aglomerasi Industri di Kabupaten/Kota Jawa Tengah: Identifikasi dan Implikasi Kebijakan
+JO  - Independent: Journal of Economics
+VL  - 4
+IS  - 3
+SP  - 80
+EP  - 87
+PY  - 2024
+DO  - 10.26740/independent.v4i3.65908
+ER  - """,
+    """TY  - JOUR
+AU  - Krugman, Paul
+TI  - Increasing Returns and Economic Geography
+JO  - Journal of Political Economy
+VL  - 99
+IS  - 3
+SP  - 483
+EP  - 499
+PY  - 1991
+DO  - 10.1086/261763
 ER  - """,
 ]
 (DOCS / "referensi.ris").write_text("\n".join(RIS), encoding="utf-8")

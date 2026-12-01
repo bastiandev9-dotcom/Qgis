@@ -44,8 +44,23 @@ TI  - Pemetaan Industri Kecil Menengah (IKM) Kabupaten Bantul Berbasis Sistem In
 JO  - Jurnal Teknologi Informasi
 VL  - 11
 IS  - 33
-PY  - 2017
+PY  - 2016
 DO  - 10.35842/jtir.v11i33.108
+ER  - 
+TY  - JOUR
+AU  - Ismayani, Nina
+AU  - Febrianto, Hary
+AU  - Putri, Desi Eka
+AU  - Yanto, Andri
+AU  - Aprina, Risa
+TI  - Sebaran Lokasi Industri Kecil Rumah Tangga yang Ada di Kota Padang Berbasis Sistem Informasi Geografis (SIG)
+JO  - Jurnal Geosains West Science
+VL  - 4
+IS  - 2
+SP  - 332
+EP  - 342
+PY  - 2026
+DO  - 10.58812/jgws.v4i02.3610
 ER  - 
 TY  - JOUR
 AU  - Faqi, Alif Hikmatul
@@ -66,6 +81,19 @@ VL  - 7
 IS  - 2
 PY  - 2014
 UR  - http://ejournal.umm.ac.id/index.php/humanity/article/view/1978
+ER  - 
+TY  - JOUR
+AU  - Izzudin, Muhammad
+AU  - Ritohardoyo, Su
+AU  - Muta'ali, Lutfi
+TI  - The Spatial Agglomeration of the Labor Manufacturing Industry in Central Java Province, 2005-2015
+JO  - Jurnal Pendidikan Geografi
+VL  - 27
+IS  - 1
+SP  - 38
+EP  - 50
+PY  - 2022
+DO  - 10.17977/um017v27i12022p38-50
 ER  - 
 TY  - JOUR
 AU  - Arif, Muhammad
@@ -91,10 +119,35 @@ ER  -
 TY  - ELEC
 AU  - QGIS Development Team
 TI  - QGIS Geographic Information System
+PY  - 2026
 UR  - https://qgis.org/
 ER  - 
 TY  - ELEC
 AU  - LapakGIS.com
 TI  - Batas Kabupaten/Kota (BATAS_KABKOTA_AR), edisi Juli 2026
 PY  - 2026
+UR  - https://lapakgis.com/
+ER  - 
+TY  - JOUR
+AU  - Rif'ah, Annisa Lailatur
+AU  - Hidayati Putri, Risqy Noor
+TI  - Analisis Aglomerasi Industri di Kabupaten/Kota Jawa Tengah: Identifikasi dan Implikasi Kebijakan
+JO  - Independent: Journal of Economics
+VL  - 4
+IS  - 3
+SP  - 80
+EP  - 87
+PY  - 2024
+DO  - 10.26740/independent.v4i3.65908
+ER  - 
+TY  - JOUR
+AU  - Krugman, Paul
+TI  - Increasing Returns and Economic Geography
+JO  - Journal of Political Economy
+VL  - 99
+IS  - 3
+SP  - 483
+EP  - 499
+PY  - 1991
+DO  - 10.1086/261763
 ER  - 
